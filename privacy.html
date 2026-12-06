@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    :root {
+      --bg: #000;
+      --text: #F4F4F5;
+      --text-muted: #cbcbcb;
+      --accent: #3aabe7;
+      --accent-hover: #fff;
+      --glass: rgba(18, 18, 18, 1);
+      --border: rgba(255, 255, 255, 0.15);
+      --bg-card: #0b0b0b;
+      --focus-ring: #3aabe7;
+      --btn-bg: #3aabe7;
+      --grit-texture: url("images/texture.png");
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Barlow", sans-serif;
+      font-weight: 500;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .concept-card {
+      background-color: var(--bg-card);
+      background-image: var(--grit-texture);
+      background-size: 140px 140px;
+      background-blend-mode: multiply;
+      max-width: 520px;
+      width: 100%;
+      padding: 48px 36px;
+      text-align: center;
+      position: relative;
+    }
+
+    .concept-badge {
+      font-family: "Rajdhani", sans-serif;
+      display: inline-block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(58, 171, 231, 0.12);
+      padding: 6px 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Rajdhani", sans-serif;
+      font-size: clamp(1.5rem, 3.2vw, 1.9rem);
+      line-height: 1.2;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: "Rajdhani", sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--btn-bg);
+      color: #0A0A0B;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: filter 0.25s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+
+    @media (max-width: 480px) {
+      .concept-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="concept-card">
+
+    <h1>This is a concept site, so I have not made all the pages yet.</h1>
+    <p>These are the pages I have made:</p>
+    <div class="button-group">
+      <a href="index.html" class="btn">
+        Main Page
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="quote.html" class="btn">
+        Get Quote Page
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

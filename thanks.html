@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+    /* ================= SYSTEM DESIGN TOKENS ================= */
+    :root {
+      --bg: #000;
+      --text: #F4F4F5;
+      --text-muted: #cbcbcb;
+      --text-social: #cbcbcb;
+      --accent: #3aabe7;
+      --accent-hover: #fff;
+      --steel: rgba(255, 255, 255, 0);
+      --glass: rgba(18, 18, 18, 1);
+      --glass-scrolled: rgba(18, 18, 18, 1);
+      --border: rgba(255, 255, 255, 0.15);
+      --bg-card: #0b0b0b;
+      --focus-ring: #3aabe7;
+
+      /* BUTTON TOKENS */
+      --btn-bg: #3aabe7;
+      --btn-border: rgba(255, 255, 255, 0);
+
+      /* TEXTURE TOKEN */
+      --grit-texture: url("images/texture.png");
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Barlow", sans-serif;
+      font-weight: 500;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= ACCESSIBILITY FOCUS STATES ================= */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    /* ================= FLOATING SQUARE HEADER (MATCHES QUOTE FORM) ================= */
+    .site-header {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      z-index: 9999;
+      height: 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), top 0.3s ease;
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--glass);
+      background-image: var(--grit-texture);
+      background-size: 140px 140px;
+      background-blend-mode: multiply;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: -1;
+      transition: background 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      top: 12px;
+      height: 68px;
+    }
+
+    .site-header.scrolled::before {
+      background: var(--glass-scrolled);
+      background-image: var(--grit-texture);
+      background-size: 140px 140px;
+      background-blend-mode: multiply;
+    }
+
+    .header-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: relative;
+      transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* SQUARE BACK BUTTON */
+    .back-btn {
+      font-family: "Rajdhani", sans-serif;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: #0A0A0B;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.25s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .back-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .back-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+    }
+
+    .header-logo {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      z-index: 2;
+      transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .header-logo img {
+      height: 100%;
+      max-height: 52px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .site-header.scrolled .header-logo {
+      height: 44px;
+    }
+
+    .site-header.scrolled .header-logo img {
+      max-height: 44px;
+    }
+
+    .header-spacer {
+      width: 120px;
+      z-index: 2;
+    }
+
+    /* ================= CONTAINER & LAYOUT ================= */
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 132px 20px 80px 20px;
+      width: 100%;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= THANK YOU CARD ================= */
+    .thank-you-card {
+      background-color: var(--bg-card);
+      background-image: var(--grit-texture);
+      background-size: 140px 140px;
+      background-blend-mode: multiply;
+      border: none;
+      padding: 52px 36px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background-color: rgba(58, 171, 231, 0.12);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px auto;
+      color: var(--accent);
+    }
+
+    .success-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .thank-you-card h1 {
+      font-family: "Rajdhani", sans-serif;
+      font-size: clamp(2rem, 3.6vw, 2.55rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+      color: var(--accent);
+    }
+
+    .thank-you-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .concept-notice {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: none;
+      padding: 16px 20px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .concept-notice strong {
+      font-family: "Rajdhani", sans-serif;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        width: calc(100% - 24px);
+        top: 12px;
+      }
+      .header-container {
+        padding: 0 18px;
+      }
+      .header-logo {
+        height: 44px;
+      }
+      .header-logo img {
+        max-height: 44px;
+      }
+      .header-spacer {
+        display: none;
+      }
+      .container {
+        padding: 112px 16px 64px 16px;
+      }
+      .thank-you-card {
+        padding: 36px 20px;
+      }
+    }
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING HEADER WITH CENTERED LOGO AND BACK BUTTON (MATCHES QUOTE FORM) -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-container">
+            <a href="index.html" class="back-btn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Home
+            </a>
+
+            <a href="index.html" class="header-logo">
+                <img src="images/Logo2.webp" alt="Hickman Welding &amp; Fabrication Logo">
+            </a>
+
+            <div class="header-spacer"></div>
+        </div>
+    </header>
+
+    <!-- THANK YOU CONTENT CONTAINER -->
+    <main class="container">
+        <div class="thank-you-card">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+
+            <h1>Request Received!</h1>
+            <p>We received your request and we will respond within 24 hours.</p>
+
+            <div class="concept-notice">
+                <span><strong>Note:</strong> This is a concept site so the form was sent to Stefan's Web Designs.</span>
+            </div>
+
+            <a href="index.html" class="back-btn" style="width: 100%; max-width: 280px; margin: 0 auto;">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Home
+            </a>
+        </div>
+    </main>
+
+    <script>
+    (function() {
+      const header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', () => {
+        if (header) {
+          header.classList.toggle('scrolled', window.scrollY > 20);
+        }
+      });
+    })();
+    </script>
+
+</body>
+</html>
